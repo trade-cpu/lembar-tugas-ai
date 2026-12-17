@@ -176,7 +176,8 @@ function skorLain(){
   const v=id=>$('#'+id).value;
   const hasil=v('hasil'),rev=v('revisi'),dic=v('dicek');
   let h,hn;
-  if(W(hasil)<15){h=8;hn='Hasil AI belum ditempel atau terlalu pendek. Tempel hasil akhir setelah revisi.';}
+  if(!hasil.trim()){h=0;hn='Belum ada hasil AI. Tempel hasil akhir setelah revisi.';}
+  else if(W(hasil)<15){h=8;hn='Hasil AI belum ditempel atau terlalu pendek. Tempel hasil akhir setelah revisi.';}
   else if(/\[[^\]]+\]/.test(hasil)||/(maaf, saya tidak|sebagai model bahasa)/i.test(hasil)){h=17;hn='Masih ada [kurung siku] atau bagian yang belum siap kirim. Lengkapi dulu.';}
   else{h=25;hn='Hasil lengkap dan tidak ada bagian kosong. Tetap baca ulang sebelum dikirim.';}
   let r,rn;
@@ -193,7 +194,8 @@ function skorLain(){
   const all=[v('kasus'),v('prompt'),hasil,rev,dic].join('\n');
   const fl=dataFlags(all).filter(x=>!/kurung siku/.test(x[1]));
   let d,dn;
-  if(fl.some(x=>x[0]==='bad')){d=0;dn='Ada data yang terbaca asli (nominal, nama, telepon, atau email). Samarkan dulu: '+fl.filter(x=>x[0]==='bad').map(x=>x[1]).join(' ');}
+  if(!all.replace(/\s/g,'')){d=0;dn='Belum ada yang diisi.';}
+  else if(fl.some(x=>x[0]==='bad')){d=0;dn='Ada data yang terbaca asli (nominal, nama, telepon, atau email). Samarkan dulu: '+fl.filter(x=>x[0]==='bad').map(x=>x[1]).join(' ');}
   else if(fl.length){d=8;dn='Ada yang perlu dicek: '+fl.map(x=>x[1]).join(' ');}
   else{d=15;dn='Tidak ada pola data sensitif yang terbaca. Tetap baca manual.';}
   return {hasil:[h,hn],revisi:[r,rn],cek:[c,cn],data:[d,dn]};
