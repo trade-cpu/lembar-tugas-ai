@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lembar Tugas AI · Training Tim Sales</title>
+<meta name="claude:search" content="Lembar tugas latihan AI untuk tim sales. Peserta mengisi kasus, prompt, hasil AI setelah revisi, dan bagian yang dicek, lalu halaman langsung memberi nilai 100 poin dari lima kriteria, menandai data sensitif, dan memberi contoh perbaikan prompt. Tampilan terang, satu kolom di HP, semua berjalan di browser.">
+<style>
+  :root{--bg:#f7f3ec;--ink:#16213a;--muted:#5f6b85;--line:#e4dccd;--card:#fff;--red:#d6382b;--green:#1f8a4c;--amber:#c47f00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+  textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;resize:vertical;background:#fffdf9}
+  textarea:focus{outline:2px solid var(--ink)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--ink);color:#fff}
+  button.ghost{background:#efe8da;color:var(--ink)}
+  .el{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .el.ok{border-color:#b9e0c9;background:#f2fbf6}
+  .el.no{border-color:#f0c4be;background:#fdf3f1}
+  .el label{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer}
+  .el input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+  .badge{font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;background:#efe8da;color:var(--muted);margin-left:auto}
+  .badge.auto{background:#dff1e6;color:var(--green)}
+  .hint{font-size:14px;color:var(--muted);margin:6px 0 0 30px}
+  .hint b{color:var(--ink)}
+  .ex{font-style:italic}
+  .warn{background:#fff4e0;border:1px solid #f3d9a4;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+  .warn.bad{background:#fdf3f1;border-color:#f0c4be}
+  .good{background:#f2fbf6;border:1px solid #b9e0c9;border-radius:10px;padding:10px 12px;font-size:14px}
+  .crit{margin-bottom:14px}
+  .crit .t{display:flex;justify-content:space-between;font-weight:700}
+  .opts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+  .opts label{flex:1;min-width:92px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer;text-align:center;background:#fffdf9}
+  .opts label{position:relative}.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opts input:checked+span{font-weight:700}
+  .opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+  .total{display:flex;align-items:baseline;gap:12px;margin:6px 0 4px}
+  .total .n{font-size:56px;font-weight:800;line-height:1}
+  .total .l{font-size:20px;font-weight:700}
+  .bar{height:10px;border-radius:99px;background:#efe8da;overflow:hidden;margin:6px 0 12px}
+  .bar i{display:block;height:100%;background:var(--ink);transition:width .25s}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td{padding:5px 0;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;font-weight:700}
+  .small{font-size:13px;color:var(--muted)}
+  pre{white-space:pre-wrap;background:#fffdf9;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,Menlo,monospace;margin:10px 0 0}
+  .full{grid-column:1/-1}
+  .fl{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+  .in{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#fffdf9}
+  textarea.mid{min-height:130px}textarea.short{min-height:70px}
+  .crit .note{font-size:13px;color:var(--muted);margin:2px 0 6px}
+  .crit .bar{margin:4px 0 0}
+  .fix{background:#fffdf9;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:15px;line-height:1.6}
+  .fix .add{background:#fff1b8;border-radius:4px;padding:0 2px}
+  .fix .ph{color:var(--red);font-weight:700}
+  .fix .mask{background:#dff1e6;border-radius:4px;padding:0 2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Lembar Tugas AI · Tim Sales</h1>
+  <p class="sub">Isi 5 kolom, nilainya langsung muncul di sebelah. Semua dihitung di browser HP kamu, tidak ada yang dikirim ke mana pun. Data customer harus sudah disamarkan.</p>
+
+  <div class="grid">
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h2>1 · Lembar tugas</h2>
+        <label class="fl">Nama</label>
+        <input id="nama" class="in" placeholder="Nama kamu">
+        <label class="fl">Kasus yang dipilih (disamarkan, jangan pakai data asli)</label>
+        <input id="kasus" class="in" placeholder="Contoh: follow-up WA ke customer kontraktor setelah meeting">
+        <label class="fl">Prompt awal yang kamu tulis</label>
+        <textarea id="prompt" placeholder="Tempel prompt di sini..."></textarea>
+        <label class="fl">Hasil AI setelah revisi</label>
+        <textarea id="hasil" class="mid" placeholder="Tempel hasil akhir dari AI setelah kamu revisi..."></textarea>
+        <label class="fl">Apa yang kamu revisi?</label>
+        <textarea id="revisi" class="short" placeholder="Contoh: Saya minta lebih singkat dan nadanya lebih santai"></textarea>
+        <label class="fl">Bagian hasil yang kamu cek atau koreksi sendiri</label>
+        <textarea id="dicek" class="short" placeholder="Contoh: Saya cek nama customer, tanggal meeting, dan janji harga"></textarea>
+        <div class="row">
+          <button id="cek">Nilai tugas saya</button>
+          <button class="ghost" id="contoh">Isi contoh</button>
+          <button class="ghost" id="reset">Kosongkan</button>
+        </div>
+        <p class="small" style="margin-bottom:0">Penilaian otomatis membaca kata kunci, jadi anggap sebagai masukan, bukan nilai resmi.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h2>2 · Cek PKTFB prompt awalmu</h2>
+        <div id="pktfb"></div>
+        <div id="data-flags"></div>
+      </div>
+
+      <div class="card">
+        <h2>Contoh perbaikan prompt</h2>
+        <div id="fix" class="fix">Klik "Nilai tugas saya" dulu.</div>
+        <p class="small">Kuning = bagian yang ditambahkan. Merah [ ] = isi sendiri sesuai kasus. Hijau = data sensitif yang sudah disamarkan.</p>
+        <div class="row">
+          <button id="salin-fix">Salin contoh</button>
+          <button class="ghost" id="salin-ai">Salin permintaan ke AI</button>
+        </div>
+        <p class="small" style="margin-bottom:0">"Salin permintaan ke AI" membuat instruksi siap tempel ke ChatGPT atau Claude supaya AI yang menulis ulang lebih pintar. Data sensitif sudah disamarkan di dalamnya.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h2>3 · Nilai tugasmu</h2>
+        <div class="total"><span class="n" id="skor">0</span><span class="l" id="level">Belum dinilai</span></div>
+        <div class="bar"><i id="barfill" style="width:0"></i></div>
+        <div id="rubrik"></div>
+      </div>
+      <div class="card">
+        <h2>Kumpulkan</h2>
+        <p class="small" style="margin-top:0">Kalau sudah puas, salin ringkasan lalu kirim ke grup WA tim atau ke Kadiv.</p>
+        <div class="row">
+          <button id="salin">Salin ringkasan</button>
+          <button class="ghost" id="salin-full">Salin lengkap (dengan jawaban)</button>
+        </div>
+        <pre id="ringkas"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const has=(t,r)=>r.test(t);
+const ELEM = [
+  {k:'P', n:'Peran', q:'AI-nya diminta jadi siapa?', ex:'Kamu adalah sales B2B berpengalaman.',
+   test:t=>has(t,/(kamu adalah|kamu sebagai|kamu seorang|anda adalah|anda sebagai|bertindak sebagai|berperan sebagai|anggap (kamu|dirimu|anda)|\bperan(mu)?\s*:|act as|you are|sebagai (seorang )?(sales|asisten|copywriter|customer|account|konsultan|marketing|admin|trainer))/i)},
+  {k:'K', n:'Konteks', q:'Situasi dan customernya sudah jelas?', ex:'Customer kontraktor di [kota], tertarik [produk], baru meeting kemarin.',
+   test:t=>{const who=has(t,/(customer|pelanggan|klien|kontraktor|prospek|calon pembeli|distributor|dealer|toko|\[customer|\b(pak|bu|ibu|bapak)\s+\w+)/i);
+     const sit=has(t,/(meeting|rapat|kemarin|minggu lalu|tertarik|kebutuhan|butuh|minta|bertanya|menawar|keberatan|produk|\[produk|proyek|kota|budget|harga|mahal|kemahalan|kompetitor|diskon)/i);
+     return who&&sit;}},
+  {k:'T', n:'Tugas', q:'Yang diminta jelas dan spesifik?', ex:'Buat pesan WA follow-up setelah meeting kemarin.',
+   test:t=>has(t,/\b(buat(kan|in)?|bikin(in|kan)?|tulis(kan)?|susun(kan)?|rangkum|ringkaskan|ringkas|jawab|balas|bantu|siapkan|rancang|cari(kan)?|jelaskan|riset)\b/i)&&has(t,/(pesan|wa\b|whatsapp|email|surat|penawaran|follow[- ]?up|rangkuman|ringkasan|jawab(an)?|balasan|skrip|script|pertanyaan|daftar|ide|draft|riset|analisis|presentasi|caption|konten|notulen)/i)},
+  {k:'F', n:'Format', q:'Bentuk dan panjang hasil diminta?', ex:'Maksimal 5 kalimat, bahasa santai tapi sopan, 2 versi.',
+   test:t=>has(t,/(maksimal|maks\.?|minimal|\b\d+\s*(kalimat|kata|poin|versi|paragraf|baris|opsi|pendekatan|jawaban)|bullet|poin-poin|tabel|format\s*:|nada|gaya bahasa|bahasa (santai|formal|sopan)|santai|formal)/i)},
+  {k:'B', n:'Batasan', q:'Ada larangan atau hal yang tidak boleh disebut?', ex:'Jangan sebut diskon, jangan janji tanggal kirim.',
+   test:t=>has(t,/(\bjangan\b|\btanpa\b|hindari|dilarang|tidak boleh|tidak usah|jangan sampai|batasan\s*:)/i)}
+];
+
+const RUBRIK = [
+  {id:'prompt', n:'Kualitas prompt', max:25},
+  {id:'hasil', n:'Kualitas hasil', max:25},
+  {id:'revisi', n:'Revisi', max:15},
+  {id:'cek', n:'Pengecekan', max:20},
+  {id:'data', n:'Keamanan data', max:15}
+];
+
+const state = {el:{P:false,K:false,T:false,F:false,B:false}, auto:{}, promptManual:null, sc:null};
+const $ = s => document.querySelector(s);
+
+function renderPktfb(){
+  $('#pktfb').innerHTML = ELEM.map(e=>{
+    const on = state.el[e.k];
+    const a = state.auto[e.k];
+    return `<div class="el ${on?'ok':'no'}">
+      <label><input type="checkbox" data-k="${e.k}" ${on?'checked':''}> ${e.k} · ${e.n}
+        ${a===true?'<span class="badge auto">terdeteksi</span>':a===false?'<span class="badge">belum terdeteksi</span>':''}</label>
+      <div class="hint"><b>${e.q}</b><br>Contoh: <span class="ex">${e.ex}</span></div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('#pktfb input').forEach(i=>i.onchange=()=>{state.el[i.dataset.k]=i.checked;state.promptManual=null;renderPktfb();renderFix();hitung();});
+}
+
+const W=t=>t.trim()?t.trim().split(/\s+/).length:0;
+function skorLain(){
+  const v=id=>$('#'+id).value;
+  const hasil=v('hasil'),rev=v('revisi'),dic=v('dicek');
+  let h,hn;
+  if(W(hasil)<15){h=8;hn='Hasil AI belum ditempel atau terlalu pendek. Tempel hasil akhir setelah revisi.';}
+  else if(/\[[^\]]+\]/.test(hasil)||/(maaf, saya tidak|sebagai model bahasa)/i.test(hasil)){h=17;hn='Masih ada [kurung siku] atau bagian yang belum siap kirim. Lengkapi dulu.';}
+  else{h=25;hn='Hasil lengkap dan tidak ada bagian kosong. Tetap baca ulang sebelum dikirim.';}
+  let r,rn;
+  const cue=/(lebih|singkat|pendek|panjang|tambah|ubah|ganti|hapus|kurangi|buang|jadikan|santai|formal|sopan|minta|revisi|perbaiki)/i;
+  if(!rev.trim()){r=0;rn='Belum ada revisi. Minta AI memperbaiki minimal 1 kali, lalu tulis apa yang kamu minta.';}
+  else if(W(rev)<4||!cue.test(rev)){r=8;rn='Revisi ada tapi kurang jelas. Sebutkan apa yang diubah dan alasannya.';}
+  else{r=15;rn='Revisi jelas dan alasannya masuk akal.';}
+  let c,cn;
+  const cats=[/(harga|nominal|angka|\brp\b|total)/i,/(nama|jabatan)/i,/(jadwal|tanggal|tenggat|waktu|jam|hari)/i,/(janji|garansi|diskon|komitmen)/i,/(spesifikasi|produk|fakta|data|stok|tipe)/i];
+  const nc=cats.filter(x=>x.test(dic)).length;
+  if(!dic.trim()){c=0;cn='Belum ada yang ditandai dicek. Sebut angka, nama, tanggal, atau janji yang kamu periksa.';}
+  else if(nc>=2){c=20;cn='Pengecekan lengkap: beberapa jenis bagian sudah kamu periksa.';}
+  else{c=11;cn='Baru sebagian. Tambah pengecekan angka, nama, tanggal, atau janji.';}
+  const all=[v('kasus'),v('prompt'),hasil,rev,dic].join('\n');
+  const fl=dataFlags(all).filter(x=>!/kurung siku/.test(x[1]));
+  let d,dn;
+  if(fl.some(x=>x[0]==='bad')){d=0;dn='Ada data yang terbaca asli (nominal, nama, telepon, atau email). Samarkan dulu: '+fl.filter(x=>x[0]==='bad').map(x=>x[1]).join(' ');}
+  else if(fl.length){d=8;dn='Ada yang perlu dicek: '+fl.map(x=>x[1]).join(' ');}
+  else{d=15;dn='Tidak ada pola data sensitif yang terbaca. Tetap baca manual.';}
+  return {hasil:[h,hn],revisi:[r,rn],cek:[c,cn],data:[d,dn]};
+}
+function renderRubrik(){
+  const sc=skorLain(); state.sc=sc;
+  const p=pktfbScore();
+  const filled=$('#prompt').value.trim();
+  const pn=!filled?'Isi prompt awal dulu, lalu klik "Nilai tugas saya".':(p===25?'PKTFB lengkap.':'Belum ada: '+ELEM.filter(e=>!state.el[e.k]).map(e=>e.n).join(', ')+'. Lihat contoh perbaikan di kiri.');
+  const rows=[['prompt',p,pn]].concat(['hasil','revisi','cek','data'].map(k=>[k,sc[k][0],sc[k][1]]));
+  $('#rubrik').innerHTML=rows.map(x=>{
+    const r=RUBRIK.find(y=>y.id===x[0]);
+    return `<div class="crit"><div class="t"><span>${r.n}</span><span>${x[1]} / ${r.max}</span></div><div class="bar"><i style="width:${x[1]/r.max*100}%"></i></div><div class="note">${esc(x[2])}</div></div>`;
+  }).join('');
+}
+
+function pktfbScore(){
+  if(state.promptManual!==null) return state.promptManual;
+  return Object.values(state.el).filter(Boolean).length*5;
+}
+
+function dataFlags(txt){
+  const f=[];
+  if(/\bRp\.?\s?\d|\b\d{1,3}([.,]\d{3}){2,}\b|\b\d+\s?(juta|miliar|jt|m)\b/i.test(txt)) f.push(['bad','Ada nominal uang. Samarkan atau ganti jadi "nominal besar".']);
+  if(/(\+62|\b08\d{2})[\s-]?\d{3,4}[\s-]?\d{3,5}/.test(txt)) f.push(['bad','Ada nomor telepon.']);
+  if(/[\w.+-]+@[\w-]+\.[\w.]+/.test(txt)) f.push(['bad','Ada alamat email.']);
+  if(/\b(PT|CV|UD)\.?\s+[A-Z][\w]+/.test(txt)) f.push(['bad','Ada nama perusahaan (PT/CV/UD). Ganti jadi [Customer A].']);
+  if(/(harga modal|\bmargin\b|\bHPP\b|\bkontrak\b)/i.test(txt)) f.push(['bad','Menyebut harga modal, margin, atau kontrak: termasuk data terlarang di slide 8.']);
+  if(/\b(Pak|Bapak|Bu|Ibu|Mas|Mbak|Kak)\s+[A-Z][a-z]+/.test(txt)) f.push(['bad','Ada nama orang (Pak/Bu + nama). Ganti jadi [Nama customer].']);
+  if(/\b\d{1,2}([.,]\d+)?\s?%/.test(txt)) f.push(['warn','Ada persentase (mungkin diskon atau margin). Samarkan kalau sensitif.']);
+  if(/\[[^\]]+\]/.test(txt)) f.push(['warn','Masih ada [kurung siku] yang belum diisi. Prompt belum siap dijalankan.']);
+  if(/(rahasia|confidential|internal)/i.test(txt)) f.push(['warn','Ada kata "rahasia/internal". Pastikan bukan isi dokumen internal.']);
+  return f;
+}
+
+
+const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const STOP=new Set(['Buatkan','Buat','Tolong','Kirim','Kirimkan','Minta','Hubungi','Nilai','Untuk','Yang','Dan','Atau','Dengan','Tulis','Tuliskan','Jawab','Balas','Bantu','Susun','Rangkum','Kami','Saya','Kamu','Customer','Klien','Penawaran','Pesan','Email','Follow','Mau','Sudah']);
+function sanitize(t){
+  let n=0; const M=x=>{n++;return '\u0001'+x+'\u0002';};
+  t=t.replace(/\b(PT|CV|UD)\.?\s+([A-Z][\w&-]*)(\s+[A-Z][\w&-]*)?(\s+[A-Z][\w&-]*)?/g,(m,a,w1,w2,w3)=>{
+    const ws=[w1,w2,w3].filter(Boolean);
+    let used=0; for(const w of ws){ if(STOP.has(w.trim())) break; used++; }
+    const rest=ws.slice(used).join('');
+    return M('[Customer A]')+rest;});
+  t=t.replace(/\b(Pak|Bapak|Bu|Ibu|Mas|Mbak|Kak|Sdr|Bang)\s+[A-Z][a-z]+/g,()=>M('[Nama customer]'));
+  t=t.replace(/\bRp\.?\s?\d[\d.,]*(\s?(juta|miliar|jt|rb|ribu))?/gi,()=>M('[nominal]'));
+  t=t.replace(/\b\d+([.,]\d+)?\s?(juta|miliar|jt)\b/gi,()=>M('[nominal]'));
+  t=t.replace(/\b\d{1,2}([.,]\d+)?\s?%/g,()=>M('[persen]'));
+  t=t.replace(/(\+62|\b08\d{2})[\s-]?\d{3,4}[\s-]?\d{3,5}/g,()=>M('[no. telepon]'));
+  t=t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,()=>M('[email]'));
+  t=t.replace(/\bJl\.?\s+[A-Z][\w .\/-]{3,30}/g,()=>M('[alamat]'));
+  return {t,n};
+}
+const TYPES=[
+  {id:'keberatan',re:/(keberatan|menawar|kemahalan|mahal|negosiasi)/i,
+   P:'Kamu adalah sales B2B berpengalaman dalam menangani keberatan customer.',
+   T:'Tugas: bikin jawaban untuk keberatan customer tadi.',
+   F:'Format: beri [3] pendekatan jawaban (empati, fakta nilai, solusi), maksimal [3] kalimat tiap pendekatan, bahasa lisan yang natural.',
+   B:'Batasan: jangan jelekkan kompetitor, jangan tawarkan diskon, jangan janji di luar wewenang.'},
+  {id:'ringkas',re:/(rangkum|ringkas|notulen)/i,
+   P:'Kamu adalah asisten sales yang teliti merangkum meeting.',
+   T:'Tugas: rangkum catatan meeting berikut: [tempel catatan yang sudah disamarkan].',
+   F:'Format: ringkasan [5] poin, lalu daftar tindak lanjut (siapa, apa, kapan).',
+   B:'Batasan: jangan menambah informasi yang tidak ada di catatan, tandai bagian yang tidak jelas dengan "(perlu dicek)".'},
+  {id:'riset',re:/(riset|prospek|profil (perusahaan|customer)|menggali kebutuhan)/i,
+   P:'Kamu adalah sales B2B yang menyiapkan diri sebelum bertemu prospek.',
+   T:'Tugas: bantu saya menyiapkan diri sebelum meeting dengan prospek ini.',
+   F:'Format: ringkasan [5] poin tentang bisnisnya, lalu [7] pertanyaan untuk menggali kebutuhan.',
+   B:'Batasan: tandai info yang kamu tidak yakin dengan "(perlu dicek)", jangan mengarang fakta perusahaan.'},
+  {id:'pesan',re:/(wa\b|whatsapp|email|surat|follow[- ]?up|penawaran|pesan|balas)/i,
+   P:'Kamu adalah sales B2B berpengalaman.',
+   T:'Tugas: [apa yang kamu minta, misal: buat pesan WA follow-up].',
+   F:'Format: maksimal [5] kalimat, bahasa santai tapi sopan, [2] versi.',
+   B:'Batasan: jangan sebut diskon atau harga, jangan janji tanggal kirim.'},
+  {id:'umum',re:/./,
+   P:'Kamu adalah asisten sales B2B yang teliti.',
+   T:'Tugas: [apa yang kamu minta, misal: buat pesan WA follow-up].',
+   F:'Format: [bentuk hasil, misal poin atau paragraf], maksimal [X] kalimat, bahasa [santai/formal].',
+   B:'Batasan: jangan mengarang fakta, angka, atau janji; tandai yang tidak yakin dengan "(perlu dicek)".'}
+];
+function typeOf(t){return TYPES.find(x=>x.re.test(t));}
+function buildFix(){
+  const raw=$('#prompt').value.trim();
+  if(!raw){return null;}
+  const {t,n}=sanitize(raw);
+  const ty=typeOf(raw);
+  const parts=[];
+  if(!state.el.P) parts.push(['add',ty.P]);
+  if(!state.el.K) parts.push(['add','Konteks: customer [jenis customer] di [kota], tertarik [produk], [situasi, misal: baru meeting kemarin].']);
+  parts.push(['keep',t]);
+  if(!state.el.T) parts.push(['add',ty.T]);
+  if(!state.el.F) parts.push(['add',ty.F]);
+  if(!state.el.B) parts.push(['add',ty.B]);
+  return {parts,n,type:ty.id};
+}
+function fmtHtml(txt,add){
+  let h=esc(txt).replace(/\u0001(.*?)\u0002/g,'<span class="mask">$1</span>');
+  h=h.replace(/\[[^\]]+\]/g,m=>m.startsWith('<')?m:'<span class="ph">'+m+'</span>');
+  return add?'<span class="add">'+h+'</span>':h;
+}
+function plain(txt){return txt.replace(/\u0001|\u0002/g,'');}
+function renderFix(){
+  const r=buildFix();
+  const el=$('#fix');
+  if(!r){el.textContent='Klik "Nilai tugas saya" dulu.';return;}
+  el.innerHTML=r.parts.map(p=>fmtHtml(p[1],p[0]==='add')).join('\n');
+  state.fixText=r.parts.map(p=>plain(p[1])).join('\n');
+}
+
+function cekOtomatis(){
+  const t = $('#prompt').value;
+  if(!t.trim()){$('#data-flags').innerHTML='<div class="warn">Tempel promptnya dulu.</div>';return;}
+  ELEM.forEach(e=>{const m=e.test(t);state.auto[e.k]=m;state.el[e.k]=m;});
+  state.promptManual=null;
+  const fl = dataFlags(t);
+  $('#data-flags').innerHTML = fl.length
+    ? fl.map(x=>`<div class="warn ${x[0]==='bad'?'bad':''}">${x[1]}</div>`).join('')
+    : '<div class="good">Tidak ada pola data sensitif yang terbaca otomatis. Nama orang tanpa Pak/Bu, perusahaan tanpa PT, dan alamat tidak selalu terbaca, jadi tetap baca manual.</div>';
+  const kata = t.trim().split(/\s+/).length;
+  if(kata<12) $('#data-flags').insertAdjacentHTML('afterbegin',`<div class="warn">Prompt hanya ${kata} kata. Biasanya terlalu pendek untuk memuat PKTFB lengkap.</div>`);
+  renderPktfb(); renderFix(); hitung();
+}
+
+function levelOf(n){
+  if(n>=85) return ['Mahir','Bisa jadi jagoan AI di timnya.'];
+  if(n>=70) return ['Baik','Siap dipakai rutin.'];
+  if(n>=55) return ['Cukup','Perlu didampingi.'];
+  return ['Perlu ulang','Ulang atau dampingi khusus. Dibantu, bukan dihukum.'];
+}
+
+function hitung(){
+  renderRubrik();
+  const sc=state.sc, p=pktfbScore();
+  const parts=[['Kualitas prompt',p,25],['Kualitas hasil',sc.hasil[0],25],['Revisi',sc.revisi[0],15],['Pengecekan',sc.cek[0],20],['Keamanan data',sc.data[0],15]];
+  const total=parts.reduce((a,b)=>a+b[1],0);
+  const done=['prompt','hasil','revisi','dicek'].every(id=>$('#'+id).value.trim());
+  const lv=levelOf(total);
+  $('#skor').textContent=total;
+  $('#level').textContent=done?lv[0]:'Belum lengkap';
+  $('#barfill').style.width=total+'%';
+  const kurang=ELEM.filter(e=>!state.el[e.k]).map(e=>e.n);
+  const nama=$('#nama').value.trim()||'(tanpa nama)';
+  state.ring=`Nama: ${nama}
+Skor: ${total}/100 · ${done?lv[0]:'belum lengkap'}
+PKTFB: ${ELEM.map(e=>e.k+(state.el[e.k]?'✓':'✗')).join(' ')}${kurang.length?' (kurang: '+kurang.join(', ')+')':''}
+Rincian: ${parts.map(x=>x[0]+' '+x[1]+'/'+x[2]).join(', ')}`;
+  $('#ringkas').textContent=state.ring;
+  state.full=state.ring+`
+Kasus: ${$('#kasus').value.trim()}
+Prompt awal: ${$('#prompt').value.trim()}
+Hasil setelah revisi: ${$('#hasil').value.trim()}
+Revisi: ${$('#revisi').value.trim()}
+Dicek: ${$('#dicek').value.trim()}`;
+}
+
+$('#cek').onclick = cekOtomatis;
+['nama','kasus','prompt','hasil','revisi','dicek'].forEach(id=>$('#'+id).addEventListener('input',()=>{ if(id==='prompt'){state.auto={};} hitung(); }));
+$('#reset').onclick = ()=>{
+  ['nama','kasus','prompt','hasil','revisi','dicek'].forEach(id=>$('#'+id).value='');
+  $('#data-flags').innerHTML='';
+  Object.keys(state.el).forEach(k=>state.el[k]=false); state.auto={}; state.promptManual=null;
+  renderPktfb(); hitung(); $('#fix').textContent='Klik "Nilai tugas saya" dulu.';
+};
+$('#contoh').onclick = ()=>{
+  $('#prompt').value = 'Kamu adalah sales B2B berpengalaman. Customer kami kontraktor di [kota], tertarik [produk], baru meeting kemarin. Buat pesan WA follow-up. Maksimal 5 kalimat, bahasa santai tapi sopan, 2 versi. Jangan sebut diskon dan jangan janji tanggal kirim.';
+  $('#nama').value='Contoh Peserta'; $('#kasus').value='Follow-up WA ke customer kontraktor setelah meeting';
+  $('#hasil').value='Selamat siang, terima kasih atas waktunya kemarin. Sesuai diskusi, kami kirimkan ringkasan kebutuhan Bapak dan rekomendasi produknya. Boleh kami jadwalkan diskusi lanjutan minggu ini? Kabari waktu yang cocok ya.';
+  $('#revisi').value='Saya minta lebih singkat dan nadanya lebih santai tapi tetap sopan';
+  $('#dicek').value='Saya cek nama customer, tanggal meeting, dan janji yang disebut';
+  cekOtomatis();
+};
+async function salin(btn,txt,label){
+  try{await navigator.clipboard.writeText(txt);btn.textContent='Tersalin';}catch(e){btn.textContent='Gagal, blok manual';}
+  setTimeout(()=>btn.textContent=label,1800);
+}
+$('#salin-fix').onclick=()=>{if(state.fixText)salin($('#salin-fix'),state.fixText,'Salin contoh');};
+$('#salin-ai').onclick=()=>{
+  const r=buildFix(); if(!r)return;
+  const orig=plain(r.parts.find(p=>p[0]==='keep')[1]);
+  const txt='Tolong perbaiki prompt berikut memakai rumus PKTFB (Peran, Konteks, Tugas, Format, Batasan). Pertahankan maksud aslinya. Tandai bagian yang perlu saya isi dengan [kurung siku]. Jangan karang fakta, harga, atau janji. Beri hasil akhir saja, lalu 2 poin singkat apa yang kamu ubah.\n\nPrompt asli:\n'+orig;
+  salin($('#salin-ai'),txt,'Salin permintaan ke AI');
+};
+$('#salin').onclick=()=>salin($('#salin'),state.ring,'Salin ringkasan');
+$('#salin-full').onclick=()=>salin($('#salin-full'),state.full,'Salin lengkap (dengan jawaban)');
+
+renderPktfb(); hitung();
+</script>
+</body>
+</html>
