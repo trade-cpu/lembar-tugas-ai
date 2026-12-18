@@ -46,7 +46,6 @@
 <div class="wrap">
   <div class="eyebrow">Indotara</div>
   <h1>Komitmen saya</h1>
-  <p class="lead">Isi 4 kolom singkat di bawah. Halaman ini berjalan di HP kamu dan tidak mengirim apa pun otomatis. Setelah selesai, kirim jawabannya lewat WhatsApp.</p>
 
   <div class="card">
     <h2><span class="num o">&#9998;</span> Komitmen saya</h2>
@@ -60,10 +59,10 @@
     <textarea id="k4"></textarea>
     <div class="warn" id="warn"></div>
     <div class="row">
-      <button type="button" id="buat">Buat ringkasan</button>
-      <button type="button" class="wa" id="wa" style="display:none">Kirim lewat WhatsApp</button>
+      <button type="button" id="kirim">Kirim</button>
       <button type="button" class="ghost" id="salin" style="display:none">Salin teks</button>
     </div>
+    <div class="res" id="status"></div>
     <pre id="out" style="display:none"></pre>
   </div>
 </div>
@@ -71,17 +70,26 @@
 <script>
 const $=s=>document.querySelector(s);
 const F=[['k1','Kompetensi yang ingin saya tingkatkan'],['k2','Langkah belajar pertama'],['k3','Bukti hasil yang akan saya tunjukkan'],['k4','Leader / pihak pemberi umpan balik']];
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScl7ZVX3JpgR0xFkFfGIOBsFF8su1uVmWIuYBn059oZd0wUHg/formResponse';
+const ENTRY={k1:'entry.1954043001',k2:'entry.222729549',k3:'entry.1405141967',k4:'entry.904783330'};
 let teks='';
-$('#buat').onclick=()=>{
+$('#kirim').onclick=async()=>{
   const kosong=F.filter(f=>!$('#'+f[0]).value.trim()).map(f=>f[1]);
-  const w=$('#warn');
+  const w=$('#warn'), st=$('#status');
+  st.classList.remove('show');
   if(kosong.length){w.textContent='Isi dulu: '+kosong.join(', ')+'.';w.classList.add('show');return;}
   w.classList.remove('show');
   teks='KOMITMEN SAYA\n'+F.map((f,i)=>(i+1)+'. '+f[1]+': '+$('#'+f[0]).value.trim()).join('\n');
-  const o=$('#out'); o.textContent=teks; o.style.display='block';
-  $('#wa').style.display='inline-block'; $('#salin').style.display='inline-block';
+  const b=$('#kirim'); b.disabled=true; b.textContent='Mengirim...';
+  const fd=new URLSearchParams(); F.forEach(f=>fd.append(ENTRY[f[0]],$('#'+f[0]).value.trim()));
+  try{
+    await fetch(FORM,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()});
+    st.textContent='Terkirim. Terima kasih, komitmenmu sudah tercatat.'; st.classList.add('show'); b.textContent='Terkirim';
+  }catch(e){
+    st.textContent='Gagal mengirim. Cek koneksi lalu coba lagi, atau salin teks dan kirim lewat WhatsApp.'; st.classList.add('show');
+    b.disabled=false; b.textContent='Kirim'; $('#salin').style.display='inline-block';
+  }
 };
-$('#wa').onclick=()=>{ window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank'); };
 $('#salin').onclick=async()=>{
   const b=$('#salin');
   try{await navigator.clipboard.writeText(teks);b.textContent='Tersalin';}catch(e){b.textContent='Gagal, blok manual';}

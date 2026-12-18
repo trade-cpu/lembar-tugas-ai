@@ -121,11 +121,14 @@
       </div>
       <div class="card">
         <h2>Kumpulkan</h2>
-        <p class="small" style="margin-top:0">Kalau sudah puas, salin ringkasan lalu kirim ke grup WA tim atau ke Kadiv.</p>
+        <p class="small" style="margin-top:0">Kalau sudah puas, klik Kirim. Jawabanmu langsung masuk ke tim. Tombol salin di bawah hanya cadangan.</p>
         <div class="row">
-          <button id="salin">Salin ringkasan</button>
+          <button id="kirim">Kirim</button>
+          <button class="ghost" id="salin">Salin ringkasan</button>
           <button class="ghost" id="salin-full">Salin lengkap (dengan jawaban)</button>
         </div>
+        <div class="warn" id="kirimwarn" style="display:none"></div>
+        <p class="small" id="kirimst" style="display:none;font-weight:700"></p>
         <pre id="ringkas"></pre>
       </div>
     </div>
@@ -418,6 +421,7 @@ function hitung(){
   $('#barfill').style.width=total+'%';
   const kurang=ELEM.filter(e=>!state.el[e.k]).map(e=>e.n);
   const nama=$('#nama').value.trim()||'(tanpa nama)';
+  state.skorTxt=total+'/100 · '+(done?lv[0]:'belum lengkap');
   state.ring=`Divisi: ${$('#divisi').value?D().name:'(belum dipilih)'}
 Nama: ${nama}
 Skor: ${total}/100 · ${done?lv[0]:'belum lengkap'}
@@ -468,6 +472,27 @@ $('#salin-full').onclick=()=>salin($('#salin-full'),state.full,'Salin lengkap (d
   ph();
 })();
 renderPktfb(); hitung();
+
+const FORM_LT='https://docs.google.com/forms/d/e/1FAIpQLSffo99sn2Ijow8at-J9PsR8YRFA4mm7ScivDHzUu3uV1bwC4w/formResponse';
+const E_LT={nama:'entry.185422606',divisi:'entry.714875545',skor:'entry.1610979340',ring:'entry.1444427283',full:'entry.1756287136'};
+if(DEMO){ $('#kirim').disabled=true; $('#kirim').textContent='Kirim (nonaktif di mode demo)'; }
+$('#kirim').onclick=async()=>{
+  const w=$('#kirimwarn'), st=$('#kirimst'), b=$('#kirim');
+  w.style.display='none'; st.style.display='none';
+  const miss=[]; if(!$('#nama').value.trim())miss.push('nama'); if(!$('#divisi').value)miss.push('divisi');
+  ['prompt','hasil','revisi','dicek'].forEach(id=>{if(!$('#'+id).value.trim())miss.push(id==='dicek'?'bagian yang dicek':id);});
+  if(miss.length){w.textContent='Lengkapi dulu: '+miss.join(', ')+'.';w.style.display='block';return;}
+  hitung();
+  b.disabled=true; b.textContent='Mengirim...';
+  const fd=new URLSearchParams();
+  fd.append(E_LT.nama,$('#nama').value.trim()); fd.append(E_LT.divisi,D().name); fd.append(E_LT.skor,state.skorTxt); fd.append(E_LT.ring,state.ring); fd.append(E_LT.full,state.full);
+  try{
+    await fetch(FORM_LT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()});
+    st.textContent='Terkirim. Terima kasih, tugasmu sudah tercatat.'; st.style.display='block'; b.textContent='Terkirim';
+  }catch(e){
+    st.textContent='Gagal mengirim. Cek koneksi lalu coba lagi, atau pakai tombol salin.'; st.style.display='block'; b.disabled=false; b.textContent='Kirim';
+  }
+};
 if(!DEMO){ $('#contoh').style.display='none'; $('#fix').closest('.card').style.display='none'; }
 else{ $('#revisi').placeholder='Contoh: Saya minta lebih singkat dan nadanya lebih santai'; $('#dicek').placeholder='Contoh: Saya cek nama customer, tanggal meeting, dan janji harga'; }
 </script>
