@@ -77,15 +77,15 @@
         <label class="fl">Nama</label>
         <input id="nama" class="in" placeholder="Nama kamu">
         <label class="fl">Kasus yang dipilih (disamarkan, jangan pakai data asli)</label>
-        <input id="kasus" class="in" placeholder="Contoh kasus">
+        <input id="kasus" class="in" placeholder="Kasus kerja kamu (data disamarkan)">
         <label class="fl">Prompt awal yang kamu tulis</label>
         <textarea id="prompt" placeholder="Tempel prompt di sini..."></textarea>
         <label class="fl">Hasil AI setelah revisi</label>
         <textarea id="hasil" class="mid" placeholder="Tempel hasil akhir dari AI setelah kamu revisi..."></textarea>
         <label class="fl">Apa yang kamu revisi?</label>
-        <textarea id="revisi" class="short" placeholder="Contoh: Saya minta lebih singkat dan nadanya lebih santai"></textarea>
+        <textarea id="revisi" class="short" placeholder="Tulis revisi yang kamu minta ke AI"></textarea>
         <label class="fl">Bagian hasil yang kamu cek atau koreksi sendiri</label>
-        <textarea id="dicek" class="short" placeholder="Contoh: Saya cek nama customer, tanggal meeting, dan janji harga"></textarea>
+        <textarea id="dicek" class="short" placeholder="Tulis bagian hasil yang kamu cek"></textarea>
         <div class="row">
           <button id="cek">Nilai tugas saya</button>
           <button class="ghost" id="contoh">Isi contoh</button>
@@ -233,6 +233,7 @@ const RUBRIK = [
 
 const state = {el:{P:false,K:false,T:false,F:false,B:false}, auto:{}, promptManual:null, sc:null};
 const $ = s => document.querySelector(s);
+const DEMO = /[?&]demo(=|&|$)/.test(location.search);
 
 function renderPktfb(){
   $('#pktfb').innerHTML = ELEM.map(e=>{
@@ -462,11 +463,13 @@ $('#salin-full').onclick=()=>salin($('#salin-full'),state.full,'Salin lengkap (d
 (function(){
   const sel=$('#divisi');
   sel.innerHTML='<option value="">Pilih divisi kamu</option>'+Object.keys(DIVS).map(k=>'<option value="'+k+'">'+DIVS[k].name+'</option>').join('');
-  const ph=()=>{$('#kasus').placeholder=D().ph;};
+  const ph=()=>{if(DEMO)$('#kasus').placeholder=D().ph;};
   sel.onchange=()=>{ph();state.auto={};state.promptManual=null;renderPktfb();renderFix();hitung();};
   ph();
 })();
 renderPktfb(); hitung();
+if(!DEMO){ $('#contoh').style.display='none'; $('#fix').closest('.card').style.display='none'; }
+else{ $('#revisi').placeholder='Contoh: Saya minta lebih singkat dan nadanya lebih santai'; $('#dicek').placeholder='Contoh: Saya cek nama customer, tanggal meeting, dan janji harga'; }
 </script>
 </body>
 </html>
