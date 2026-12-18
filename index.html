@@ -141,7 +141,7 @@ const DIVS = {
   nouns:/(penawaran|follow[- ]?up|negosiasi)/i,
   ex:{P:'Kamu adalah sales B2B berpengalaman.',K:'Customer kontraktor di [kota], tertarik [produk], baru meeting kemarin.',T:'Buat pesan WA follow-up setelah meeting kemarin.',F:'Maksimal 5 kalimat, bahasa santai tapi sopan, 2 versi.',B:'Jangan sebut diskon, jangan janji tanggal kirim.'},
   tm:null,
-  flags:[[/(harga modal|\bmargin\b|\bHPP\b|\bkontrak\b)/i,'bad','Menyebut harga modal, margin, atau kontrak: termasuk data terlarang.']],
+  flags:[[/(harga modal|\bmargin\b|\bHPP\b|\bkontrak\b)/i,'soft','Menyebut harga modal, margin, atau kontrak: sebaiknya disamarkan.']],
   ph:'Contoh: follow-up WA ke customer kontraktor setelah meeting',
   c:{kasus:'Follow-up WA ke customer kontraktor setelah meeting',prompt:'Kamu adalah sales B2B berpengalaman. Customer kami kontraktor di [kota], tertarik [produk], baru meeting kemarin. Buat pesan WA follow-up. Maksimal 5 kalimat, bahasa santai tapi sopan, 2 versi. Jangan sebut diskon dan jangan janji tanggal kirim.',hasil:'Selamat siang, terima kasih atas waktunya kemarin. Sesuai diskusi, kami kirimkan ringkasan kebutuhan Bapak dan rekomendasi produknya. Boleh kami jadwalkan diskusi lanjutan minggu ini? Kabari waktu yang cocok ya.',revisi:'Saya minta lebih singkat dan nadanya lebih santai tapi tetap sopan',dicek:'Saya cek nama customer, tanggal meeting, dan janji yang disebut'}},
  hrd:{name:'HRD',
@@ -150,7 +150,7 @@ const DIVS = {
   nouns:/(job description|deskripsi pekerjaan|pengumuman|kuesioner|panduan|sop|template|pertanyaan interview|surat)/i,
   ex:{P:'Kamu adalah staf HRD yang rapi dan ramah.',K:'Kami mencari [posisi] untuk divisi [divisi], kandidat akan interview minggu depan.',T:'Buat 7 pertanyaan interview untuk posisi ini.',F:'Berupa daftar bernomor, bahasa sopan, tiap pertanyaan maksimal 2 kalimat.',B:'Jangan menanyakan status pernikahan atau agama.'},
   tm:{P:'Kamu adalah staf HRD yang rapi dan ramah.',K:'Konteks: posisi [posisi] di divisi [divisi], [situasi, misal: interview minggu depan].',T:'Tugas: [apa yang kamu minta, misal: buat 7 pertanyaan interview].',F:'Format: daftar bernomor, bahasa sopan, maksimal [2] kalimat per poin.',B:'Batasan: jangan menyebut nama atau data pribadi karyawan, jangan mengarang aturan perusahaan.'},
-  flags:[[/\b(gaji|upah|nik|bpjs|npwp|sakit|diagnosis|resign|phk|surat peringatan|sp\s?[123])\b/i,'bad','Ada data pribadi karyawan (gaji, NIK, kesehatan, atau sanksi). Samarkan jadi [data karyawan].'],[/(kpi|rapor|nilai kinerja|hasil evaluasi)/i,'warn','Hasil kinerja individu itu sensitif. Pastikan tanpa nama.']],
+  flags:[[/\b(gaji|upah|nik|bpjs|npwp|sakit|diagnosis|resign|phk|surat peringatan|sp\s?[123])\b/i,'soft','Ada data pribadi karyawan (gaji, NIK, kesehatan, atau sanksi). Samarkan jadi [data karyawan].'],[/(kpi|rapor|nilai kinerja|hasil evaluasi)/i,'warn','Hasil kinerja individu itu sensitif. Pastikan tanpa nama.']],
   ph:'Contoh: membuat pertanyaan interview untuk posisi admin',
   c:{kasus:'Membuat pertanyaan interview untuk kandidat posisi admin',prompt:'Kamu adalah staf HRD yang rapi dan ramah. Kami mencari kandidat untuk posisi admin di divisi operasional, interview minggu depan. Buat 7 pertanyaan interview. Berupa daftar bernomor, bahasa sopan, tiap pertanyaan maksimal 2 kalimat. Jangan menanyakan status pernikahan atau agama.',hasil:'1. Ceritakan pengalaman kerja administrasi yang pernah kamu jalani. 2. Aplikasi apa yang paling sering kamu pakai untuk pekerjaan admin? 3. Bagaimana caramu mengatur beberapa tugas dengan tenggat berdekatan? 4. Pernahkah kamu menemukan kesalahan data, dan apa yang kamu lakukan?',revisi:'Saya minta lebih singkat dan ditambah satu pertanyaan tentang ketelitian',dicek:'Saya cek jenis pertanyaan, jadwal interview, dan istilah posisi yang dipakai'}},
  sass:{name:'SASS',
@@ -159,7 +159,7 @@ const DIVS = {
   nouns:/(invoice|rekap|checklist|template|laporan|tabel|status)/i,
   ex:{P:'Kamu adalah admin sales support yang teliti.',K:'Ada 12 order minggu ini, 3 di antaranya belum ada konfirmasi pembayaran.',T:'Buat rekap status order dalam bentuk tabel.',F:'Tabel dengan kolom order, status, tindak lanjut. Maksimal 15 baris.',B:'Jangan menebak status yang tidak ada di data, tandai dengan (perlu dicek).'},
   tm:{P:'Kamu adalah admin sales support yang teliti.',K:'Konteks: [jumlah] order minggu ini, [kondisi, misal: 3 belum ada konfirmasi pembayaran].',T:'Tugas: [apa yang kamu minta, misal: buat rekap status order].',F:'Format: tabel dengan kolom [order, status, tindak lanjut], maksimal [15] baris.',B:'Batasan: jangan menebak data yang tidak ada, tandai yang tidak yakin dengan "(perlu dicek)".'},
-  flags:[[/(nomor rekening|no\.?\s?rek|npwp|nik\b)/i,'bad','Ada nomor rekening, NPWP, atau NIK. Hapus sebelum dikirim ke AI.'],[/\b(inv|so|po)[-/ ]?\d{4,}/i,'warn','Ada nomor dokumen (invoice, SO, atau PO). Samarkan kalau tidak perlu.']],
+  flags:[[/(nomor rekening|no\.?\s?rek|npwp|nik\b)/i,'bad','Ada nomor rekening, NPWP, atau NIK. Sebaiknya dihapus dulu.'],[/\b(inv|so|po)[-/ ]?\d{4,}/i,'warn','Ada nomor dokumen (invoice, SO, atau PO). Samarkan kalau tidak perlu.']],
   ph:'Contoh: membuat rekap status order mingguan',
   c:{kasus:'Membuat rekap status order mingguan untuk tim sales',prompt:'Kamu adalah admin sales support yang teliti. Ada 12 order minggu ini, 3 di antaranya belum ada konfirmasi pembayaran. Buat rekap status order dalam bentuk tabel. Tabel dengan kolom order, status, tindak lanjut, maksimal 15 baris. Jangan menebak status yang tidak ada di data, tandai dengan (perlu dicek).',hasil:'Berikut rekap status order minggu ini. Tabel berisi kolom order, status, dan tindak lanjut. Tiga order yang belum ada konfirmasi pembayaran ditandai perlu follow-up ke customer, dan sisanya sudah diproses ke gudang.',revisi:'Saya minta tabelnya lebih ringkas dan ditambah kolom tenggat',dicek:'Saya cek jumlah order, status pembayaran, dan tanggal tenggat'}},
  video:{name:'Video',
@@ -186,7 +186,7 @@ const DIVS = {
   nouns:/(caption|kalender konten|balasan|komentar|hashtag|hook|ide konten|jadwal posting)/i,
   ex:{P:'Kamu adalah social media specialist yang paham gaya bahasa audiens kami.',K:'Brand [nama brand], akun Instagram, promo akhir bulan, audiens pemilik toko.',T:'Buat 3 caption untuk postingan promo.',F:'Maksimal 3 kalimat per caption, nada santai, tambahkan 3 hashtag.',B:'Jangan menyebut harga atau janji diskon tertentu.'},
   tm:{P:'Kamu adalah social media specialist yang paham gaya bahasa audiens kami.',K:'Konteks: brand [nama brand], akun [platform], [situasi, misal: promo akhir bulan], audiens [target].',T:'Tugas: [apa yang kamu minta, misal: buat 3 caption untuk postingan promo].',F:'Format: maksimal [3] kalimat per caption, nada santai, tambahkan [3] hashtag.',B:'Batasan: jangan menyebut harga atau janji diskon tertentu, jangan menjelekkan kompetitor.'},
-  flags:[[/(password|kata sandi)/i,'bad','Ada kata sandi akun. Hapus sebelum dikirim ke AI.'],[/(belum rilis|embargo|belum diumumkan|rahasia)/i,'warn','Ada info yang belum rilis atau rahasia. Pastikan boleh dipakai di AI.']],
+  flags:[[/(password|kata sandi)/i,'bad','Ada kata sandi akun. Sebaiknya dihapus dulu.'],[/(belum rilis|embargo|belum diumumkan|rahasia)/i,'warn','Ada info yang belum rilis atau rahasia. Pastikan boleh dipakai di AI.']],
   ph:'Contoh: caption Instagram untuk promo akhir bulan',
   c:{kasus:'Caption Instagram untuk promo akhir bulan',prompt:'Kamu adalah social media specialist yang paham gaya bahasa audiens kami. Brand peralatan bangunan, akun Instagram, promo akhir bulan, audiens pemilik toko. Buat 3 caption untuk postingan promo. Maksimal 3 kalimat per caption, nada santai, tambahkan 3 hashtag. Jangan menyebut harga atau janji diskon tertentu.',hasil:'Caption 1: Akhir bulan, saatnya cek stok toko kamu. Yuk lengkapi peralatan yang paling sering dicari pelanggan. Chat admin untuk info promo terbaru. #TokoBangunan #PromoAkhirBulan #Indotara',revisi:'Saya minta caption lebih singkat dan ajakannya lebih jelas',dicek:'Saya cek nama brand, hashtag, tanggal promo, dan klaim di caption'}},
  live:{name:'Livestream',
@@ -195,7 +195,7 @@ const DIVS = {
   nouns:/(rundown|skrip|opening|closing|jawaban|tanya jawab|kalimat|hook|checklist)/i,
   ex:{P:'Kamu adalah host livestream yang energik dan jujur.',K:'Live 2 jam di TikTok Shop, produk [nama produk], ada flash sale di menit ke-30.',T:'Buat rundown dan kalimat opening 1 menit.',F:'Rundown per 15 menit, kalimat opening maksimal 5 kalimat, bahasa santai.',B:'Jangan klaim "terbaik" dan jangan janji stok tanpa dicek.'},
   tm:{P:'Kamu adalah host livestream yang energik dan jujur.',K:'Konteks: live [durasi] di [platform], produk [nama produk], [situasi, misal: flash sale di menit ke-30].',T:'Tugas: [apa yang kamu minta, misal: buat rundown dan kalimat opening 1 menit].',F:'Format: rundown per [15] menit, kalimat opening maksimal [5] kalimat, bahasa santai.',B:'Batasan: jangan klaim "terbaik", jangan janji stok atau harga yang belum dicek.'},
-  flags:[[/(password|kata sandi|otp)/i,'bad','Ada kata sandi atau kode OTP akun. Hapus sebelum dikirim ke AI.'],[/(harga modal|\bhpp\b|\bmargin\b)/i,'bad','Menyebut harga modal atau margin: termasuk data terlarang.']],
+  flags:[[/(password|kata sandi|otp)/i,'bad','Ada kata sandi atau kode OTP akun. Sebaiknya dihapus dulu.'],[/(harga modal|\bhpp\b|\bmargin\b)/i,'soft','Menyebut harga modal atau margin: sebaiknya disamarkan.']],
   ph:'Contoh: rundown live 2 jam di TikTok Shop',
   c:{kasus:'Rundown dan opening live 2 jam di TikTok Shop',prompt:'Kamu adalah host livestream yang energik dan jujur. Live 2 jam di TikTok Shop, produk pompa air, ada flash sale di menit ke-30. Buat rundown dan kalimat opening 1 menit. Rundown per 15 menit, kalimat opening maksimal 5 kalimat, bahasa santai. Jangan klaim terbaik dan jangan janji stok tanpa dicek.',hasil:'Rundown: menit 0-15 opening dan perkenalan produk, menit 15-30 demo produk lalu persiapan flash sale, menit 30-45 flash sale dan jawab komentar. Opening: Halo semuanya, selamat datang di live kami! Hari ini ada pompa air pilihan dan flash sale seru.',revisi:'Saya minta opening-nya lebih singkat dan lebih ramah',dicek:'Saya cek nama produk, jadwal flash sale, dan klaim yang saya ucapkan'}},
  lain:{name:'Lainnya',
@@ -204,7 +204,7 @@ const DIVS = {
   nouns:/(laporan|rekap|tabel|agenda|notulen|proposal)/i,
   ex:{P:'Kamu adalah asisten kerja yang teliti.',K:'Rapat tim minggu ini membahas [topik], ada 3 keputusan yang perlu dicatat.',T:'Buat ringkasan rapat dan daftar tindak lanjut.',F:'Maksimal 5 poin, bahasa singkat, tiap tindak lanjut ada penanggung jawab.',B:'Jangan menambah informasi yang tidak ada di catatan.'},
   tm:{P:'Kamu adalah asisten kerja yang teliti.',K:'Konteks: [situasi, misal: rapat tim minggu ini membahas topik tertentu], untuk [siapa yang memakai hasilnya].',T:'Tugas: [apa yang kamu minta, misal: buat ringkasan dan daftar tindak lanjut].',F:'Format: maksimal [5] poin, bahasa singkat, [bentuk lain jika perlu].',B:'Batasan: jangan menambah informasi yang tidak ada di catatan, tandai yang tidak yakin dengan "(perlu dicek)".'},
-  flags:[[/(password|kata sandi|otp)/i,'bad','Ada kata sandi atau kode OTP. Hapus sebelum dikirim ke AI.']],
+  flags:[[/(password|kata sandi|otp)/i,'bad','Ada kata sandi atau kode OTP. Sebaiknya dihapus dulu.']],
   ph:'Contoh: ringkasan rapat dan daftar tindak lanjut',
   c:{kasus:'Ringkasan rapat tim dan daftar tindak lanjut',prompt:'Kamu adalah asisten kerja yang teliti. Rapat tim minggu ini membahas target bulanan, ada 3 keputusan yang perlu dicatat. Buat ringkasan rapat dan daftar tindak lanjut. Maksimal 5 poin, bahasa singkat, tiap tindak lanjut ada penanggung jawab. Jangan menambah informasi yang tidak ada di catatan.',hasil:'Ringkasan rapat: target bulanan disepakati naik, jadwal evaluasi tiap Jumat, dan laporan harian dikirim sebelum pukul lima sore. Tindak lanjut: tiap leader menyiapkan rencana kerja masing-masing sebelum rapat berikutnya.',revisi:'Saya minta ringkasannya lebih singkat dan ditambah penanggung jawab',dicek:'Saya cek keputusan rapat, tanggal evaluasi, dan nama penanggung jawab'}}
 };
@@ -271,8 +271,9 @@ function skorLain(){
   const fl=dataFlags(all).filter(x=>!/kurung siku/.test(x[1]));
   let d,dn;
   if(!all.replace(/\s/g,'')){d=0;dn='Belum ada yang diisi.';}
-  else if(fl.some(x=>x[0]==='bad')){d=0;dn='Ada data yang terbaca asli (nominal, nama, telepon, atau email). Samarkan dulu: '+fl.filter(x=>x[0]==='bad').map(x=>x[1]).join(' ');}
-  else if(fl.length){d=8;dn='Ada yang perlu dicek: '+fl.map(x=>x[1]).join(' ');}
+  else if(fl.some(x=>x[0]==='bad')){d=4;dn='Ada data yang sebaiknya tidak ditempel. '+fl.filter(x=>x[0]==='bad').map(x=>x[1]).join(' ');}
+  else if(fl.some(x=>x[0]==='soft')){d=11;dn='Himbauan, bukan larangan: lebih aman disamarkan dulu. '+fl.filter(x=>x[0]==='soft').map(x=>x[1]).join(' ');}
+  else if(fl.length){d=12;dn='Ada yang perlu dicek: '+fl.map(x=>x[1]).join(' ');}
   else{d=15;dn='Tidak ada pola data sensitif yang terbaca. Tetap baca manual.';}
   return {hasil:[h,hn],revisi:[r,rn],cek:[c,cn],data:[d,dn]};
 }
@@ -295,15 +296,15 @@ function pktfbScore(){
 
 function dataFlags(txt){
   const f=[];
-  if(/\bRp\.?\s?\d|\b\d{1,3}([.,]\d{3}){2,}\b|\b\d+\s?(juta|miliar|jt|m)\b/i.test(txt)) f.push(['bad','Ada nominal uang. Samarkan atau ganti jadi "nominal besar".']);
-  if(/(\+62|\b08\d{2})[\s-]?\d{3,4}[\s-]?\d{3,5}/.test(txt)) f.push(['bad','Ada nomor telepon.']);
-  if(/[\w.+-]+@[\w-]+\.[\w.]+/.test(txt)) f.push(['bad','Ada alamat email.']);
-  if(/\b(PT|CV|UD)\.?\s+[A-Z][\w]+/.test(txt)) f.push(['bad','Ada nama perusahaan (PT/CV/UD). Ganti jadi [Nama perusahaan].']);
-  if(/\b(Pak|Bapak|Bu|Ibu|Mas|Mbak|Kak)\s+[A-Z][a-z]+/.test(txt)) f.push(['bad','Ada nama orang (Pak/Bu + nama). Ganti jadi [Nama].']);
+  if(/\bRp\.?\s?\d|\b\d{1,3}([.,]\d{3}){2,}\b|\b\d+\s?(juta|miliar|jt|m)\b/i.test(txt)) f.push(['soft','Ada nominal uang. Samarkan atau ganti jadi "nominal besar".']);
+  if(/(\+62|\b08\d{2})[\s-]?\d{3,4}[\s-]?\d{3,5}/.test(txt)) f.push(['soft','Ada nomor telepon.']);
+  if(/[\w.+-]+@[\w-]+\.[\w.]+/.test(txt)) f.push(['soft','Ada alamat email.']);
+  if(/\b(PT|CV|UD)\.?\s+[A-Z][\w]+/.test(txt)) f.push(['soft','Ada nama perusahaan (PT/CV/UD). Ganti jadi [Nama perusahaan].']);
+  if(/\b(Pak|Bapak|Bu|Ibu|Mas|Mbak|Kak)\s+[A-Z][a-z]+/.test(txt)) f.push(['soft','Ada nama orang (Pak/Bu + nama). Ganti jadi [Nama].']);
   if(/\b\d{1,2}([.,]\d+)?\s?%/.test(txt)) f.push(['warn','Ada persentase (mungkin diskon atau margin). Samarkan kalau sensitif.']);
   if(/\[[^\]]+\]/.test(txt)) f.push(['warn','Masih ada [kurung siku] yang belum diisi. Prompt belum siap dijalankan.']);
   if(/(rahasia|confidential|internal)/i.test(txt)) f.push(['warn','Ada kata "rahasia/internal". Pastikan bukan isi dokumen internal.']);
-  if(/(password|kata sandi|\botp\b)/i.test(txt) && !f.some(x=>/sandi|OTP/.test(x[1]))) f.push(['bad','Ada kata sandi atau kode OTP. Hapus sebelum dikirim ke AI.']);
+  if(/(password|kata sandi|\botp\b)/i.test(txt) && !f.some(x=>/sandi|OTP/.test(x[1]))) f.push(['bad','Ada kata sandi atau kode OTP. Sebaiknya dihapus dulu.']);
   (D().flags||[]).forEach(fl=>{ if(fl[0].test(txt) && !f.some(x=>x[1]===fl[2])) f.push([fl[1],fl[2]]); });
   return f;
 }
