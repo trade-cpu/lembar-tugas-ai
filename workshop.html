@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kuis dan Komitmen: Masukan untuk Workshop AI Berikutnya</title>
+<title>Komitmen Saya</title>
 <style>
   :root{--bg:#f6f1e9;--card:#fff;--navy:#1b2440;--red:#d4382c;--muted:#6b7390;--line:#e2dccf;--green:#1f8a4c;--orange:#ef7f2d}
   *{box-sizing:border-box}
@@ -44,67 +44,12 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">Indotara · Workshop AI</div>
-  <h1>Kuis singkat dan komitmen belajar</h1>
-  <p class="lead">Sekitar 5 menit. Jawabanmu dipakai untuk menentukan materi workshop berikutnya. Jangan tulis data rahasia atau data pribadi orang lain. Halaman ini berjalan di HP kamu dan tidak mengirim apa pun otomatis. Di akhir, kamu kirim jawabannya lewat WhatsApp.</p>
+  <div class="eyebrow">Indotara</div>
+  <h1>Komitmen saya</h1>
+  <p class="lead">Isi 4 kolom singkat di bawah. Halaman ini berjalan di HP kamu dan tidak mengirim apa pun otomatis. Setelah selesai, kirim jawabannya lewat WhatsApp.</p>
 
   <div class="card">
-    <h2><span class="num">1</span> Tentang kamu</h2>
-    <label class="fl" for="nama">Nama</label>
-    <input type="text" id="nama" placeholder="Nama kamu">
-    <label class="fl" for="divisi">Divisi</label>
-    <select id="divisi">
-      <option value="">Pilih divisi kamu</option>
-      <option>HRD</option><option>Sales</option><option>SASS</option><option>Video</option>
-      <option>Grafis</option><option>Sosmed</option><option>Livestream</option><option>Lainnya</option>
-    </select>
-  </div>
-
-  <div class="card">
-    <h2><span class="num">2</span> Kuis awal (3 soal)</h2>
-    <p class="small" style="margin-top:-6px">Tidak ada nilai buruk. Ini cuma untuk tahu titik mulai tim.</p>
-    <div id="quiz"></div>
-    <div class="row"><button type="button" class="ghost" id="cekQuiz">Cek jawaban kuis</button></div>
-    <div class="res" id="quizRes"></div>
-  </div>
-
-  <div class="card">
-    <h2><span class="num">3</span> Kebiasaan pakai AI</h2>
-    <label class="fl" for="freq">Seberapa sering kamu pakai AI untuk kerja?</label>
-    <select id="freq">
-      <option value="">Pilih satu</option>
-      <option>Belum pernah</option><option>Pernah coba, jarang</option>
-      <option>Beberapa kali seminggu</option><option>Hampir tiap hari</option>
-    </select>
-    <label class="fl">Tools yang pernah dipakai <span class="hint">(boleh lebih dari satu)</span></label>
-    <div id="tools"></div>
-    <label class="fl" for="waktu">Kerjaan apa yang paling makan waktu minggu ini?</label>
-    <textarea id="waktu" placeholder="Tulis singkat, tanpa data rahasia"></textarea>
-    <label class="fl" for="kendala">Kendala terbesar saat pakai AI</label>
-    <select id="kendala">
-      <option value="">Pilih satu</option>
-      <option>Bingung nulis prompt</option><option>Hasilnya kurang pas</option>
-      <option>Takut salah atau bocor data</option><option>Tidak tahu tools yang boleh dipakai</option>
-      <option>Tidak sempat belajar</option><option>Belum ada kendala</option>
-    </select>
-  </div>
-
-  <div class="card">
-    <h2><span class="num">4</span> Materi workshop berikutnya</h2>
-    <label class="fl">Pilih maksimal 3 topik yang paling kamu butuhkan <span class="cnt" id="topikCnt">0/3</span></label>
-    <div id="topik"></div>
-    <label class="fl" for="format">Format yang paling cocok</label>
-    <select id="format">
-      <option value="">Pilih satu</option>
-      <option>Praktik langsung hampir seluruhnya</option>
-      <option>Demo singkat lalu praktik</option>
-      <option>Kelas singkat 1 jam per topik</option>
-      <option>Panduan tertulis, belajar sendiri</option>
-    </select>
-  </div>
-
-  <div class="card">
-    <h2><span class="num o">5</span> Komitmen saya</h2>
+    <h2><span class="num o">&#9998;</span> Komitmen saya</h2>
     <label class="fl" for="k1">Kompetensi yang ingin saya tingkatkan</label>
     <textarea id="k1"></textarea>
     <label class="fl" for="k2">Langkah belajar pertama</label>
@@ -112,12 +57,7 @@
     <label class="fl" for="k3">Bukti hasil yang akan saya tunjukkan</label>
     <textarea id="k3"></textarea>
     <label class="fl" for="k4">Leader / pihak pemberi umpan balik</label>
-    <input type="text" id="k4" placeholder="Nama leader atau rekan">
-  </div>
-
-  <div class="card">
-    <h2>Kirim jawabanmu</h2>
-    <p class="small" style="margin-top:-4px">Klik tombol hijau, pilih grup WhatsApp tim, lalu kirim. Atau salin teksnya dan tempel sendiri.</p>
+    <textarea id="k4"></textarea>
     <div class="warn" id="warn"></div>
     <div class="row">
       <button type="button" id="buat">Buat ringkasan</button>
@@ -130,72 +70,14 @@
 
 <script>
 const $=s=>document.querySelector(s);
-const QUIZ=[
- {q:'Di rumus PKTFB, huruf K artinya apa?',o:['Konteks','Kualitas','Kecepatan'],a:0,e:'K = Konteks: situasi dan latar belakang yang AI perlu tahu.'},
- {q:'Mana yang lebih aman ditempel ke AI?',o:['Nama customer asli dan nominal order lengkap','Versi yang sudah disamarkan, misalnya [Customer A] dan nominal besar','Kontrak asli supaya AI paham'],a:1,e:'Samarkan dulu kalau bisa. Ini himbauan: makin sedikit data sensitif, makin aman.'},
- {q:'AI sudah selesai menulis draft pesan untuk customer. Langkah terbaik?',o:['Langsung kirim, AI pasti benar','Cek nama, angka, dan janji dulu, baru kirim','Kirim ke teman dulu untuk dicoba'],a:1,e:'Cek dulu, baru kirim. AI bisa salah dan terdengar yakin.'}
-];
-const TOOLS=['ChatGPT','Claude','Gemini','Copilot','Canva AI atau tools desain AI','Tools video AI','Lainnya','Belum pernah pakai'];
-const TOPIK=['Prompting lanjutan (lebih rapi dan konsisten)','Olah data di Excel atau Sheets dengan AI','Bikin konten: caption, script, hook','Desain dan gambar dengan AI','Video dan editing dengan AI','Otomatisasi kerjaan rutin','Riset customer, kompetitor, atau pasar','Rangkum meeting, dokumen, dan laporan','Balas chat dan komplain customer','Pakai data IIOS dengan aman','Lainnya'];
-const picked={};
-function mk(){
-  $('#quiz').innerHTML=QUIZ.map((x,i)=>`<div class="q">${i+1}. ${x.q}</div>`+x.o.map((t,j)=>`<label class="opt" data-q="${i}" data-j="${j}"><input type="radio" name="q${i}" value="${j}"><span>${t}</span></label>`).join('')+`<div class="exp" id="e${i}">${x.e}</div>`).join('');
-  $('#tools').innerHTML=TOOLS.map((t,i)=>`<label class="opt"><input type="checkbox" name="tool" value="${t}"><span>${t}</span></label>`).join('');
-  $('#topik').innerHTML=TOPIK.map(t=>`<label class="opt"><input type="checkbox" name="topik" value="${t}"><span>${t}</span></label>`).join('');
-}
-mk();
-document.addEventListener('change',e=>{
-  const t=e.target;
-  if(t.type==='radio'||t.type==='checkbox'){
-    if(t.name==='topik'){
-      const n=document.querySelectorAll('input[name=topik]:checked').length;
-      if(n>3){t.checked=false;}
-      $('#topikCnt').textContent=document.querySelectorAll('input[name=topik]:checked').length+'/3';
-    }
-    document.querySelectorAll(`input[name="${t.name}"]`).forEach(i=>i.closest('.opt').classList.toggle('sel',i.checked));
-  }
-});
-let skor=null;
-$('#cekQuiz').onclick=()=>{
-  let n=0,done=0;
-  QUIZ.forEach((x,i)=>{
-    const c=document.querySelector(`input[name=q${i}]:checked`);
-    document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(l=>l.classList.remove('ok','no'));
-    if(!c)return; done++;
-    const j=+c.value, lab=c.closest('.opt');
-    if(j===x.a){n++;lab.classList.add('ok');}else{lab.classList.add('no');document.querySelector(`.opt[data-q="${i}"][data-j="${x.a}"]`).classList.add('ok');}
-    $('#e'+i).classList.add('show');
-  });
-  const r=$('#quizRes'); r.classList.add('show');
-  if(done<QUIZ.length){r.textContent='Jawab semua 3 soal dulu, lalu cek lagi.';skor=null;return;}
-  skor=n;
-  r.textContent=`Skor ${n} dari 3. `+(n===3?'Dasarmu sudah kuat, siap materi lanjutan.':n===2?'Lumayan, ada satu hal yang perlu diperkuat.':'Tidak apa-apa, kita mulai dari dasar bareng.');
-};
-function val(id){return ($('#'+id).value||'').trim();}
-function checked(n){return [...document.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);}
+const F=[['k1','Kompetensi yang ingin saya tingkatkan'],['k2','Langkah belajar pertama'],['k3','Bukti hasil yang akan saya tunjukkan'],['k4','Leader / pihak pemberi umpan balik']];
 let teks='';
 $('#buat').onclick=()=>{
-  const miss=[]; if(!val('nama'))miss.push('nama'); if(!val('divisi'))miss.push('divisi'); if(checked('topik').length===0)miss.push('minimal 1 topik workshop');
+  const kosong=F.filter(f=>!$('#'+f[0]).value.trim()).map(f=>f[1]);
   const w=$('#warn');
-  if(miss.length){w.textContent='Lengkapi dulu: '+miss.join(', ')+'.';w.classList.add('show');return;}
+  if(kosong.length){w.textContent='Isi dulu: '+kosong.join(', ')+'.';w.classList.add('show');return;}
   w.classList.remove('show');
-  const L=[];
-  L.push('WORKSHOP AI: JAWABAN PESERTA');
-  L.push('Nama: '+val('nama')); L.push('Divisi: '+val('divisi'));
-  L.push('Kuis awal: '+(skor===null?'belum dicek':skor+'/3'));
-  L.push('Pakai AI: '+(val('freq')||'-'));
-  L.push('Tools: '+(checked('tool').join(', ')||'-'));
-  L.push('Kerjaan paling makan waktu: '+(val('waktu')||'-'));
-  L.push('Kendala terbesar: '+(val('kendala')||'-'));
-  L.push('Topik diminta: '+checked('topik').join('; '));
-  L.push('Format: '+(val('format')||'-'));
-  L.push('');
-  L.push('KOMITMEN SAYA');
-  L.push('Kompetensi yang ingin ditingkatkan: '+(val('k1')||'-'));
-  L.push('Langkah belajar pertama: '+(val('k2')||'-'));
-  L.push('Bukti hasil yang akan ditunjukkan: '+(val('k3')||'-'));
-  L.push('Leader / pemberi umpan balik: '+(val('k4')||'-'));
-  teks=L.join('\n');
+  teks='KOMITMEN SAYA\n'+F.map((f,i)=>(i+1)+'. '+f[1]+': '+$('#'+f[0]).value.trim()).join('\n');
   const o=$('#out'); o.textContent=teks; o.style.display='block';
   $('#wa').style.display='inline-block'; $('#salin').style.display='inline-block';
 };
