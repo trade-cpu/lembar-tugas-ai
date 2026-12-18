@@ -153,7 +153,7 @@ const DIVS = {
   flags:[[/\b(gaji|upah|nik|bpjs|npwp|sakit|diagnosis|resign|phk|surat peringatan|sp\s?[123])\b/i,'bad','Ada data pribadi karyawan (gaji, NIK, kesehatan, atau sanksi). Samarkan jadi [data karyawan].'],[/(kpi|rapor|nilai kinerja|hasil evaluasi)/i,'warn','Hasil kinerja individu itu sensitif. Pastikan tanpa nama.']],
   ph:'Contoh: membuat pertanyaan interview untuk posisi admin',
   c:{kasus:'Membuat pertanyaan interview untuk kandidat posisi admin',prompt:'Kamu adalah staf HRD yang rapi dan ramah. Kami mencari kandidat untuk posisi admin di divisi operasional, interview minggu depan. Buat 7 pertanyaan interview. Berupa daftar bernomor, bahasa sopan, tiap pertanyaan maksimal 2 kalimat. Jangan menanyakan status pernikahan atau agama.',hasil:'1. Ceritakan pengalaman kerja administrasi yang pernah kamu jalani. 2. Aplikasi apa yang paling sering kamu pakai untuk pekerjaan admin? 3. Bagaimana caramu mengatur beberapa tugas dengan tenggat berdekatan? 4. Pernahkah kamu menemukan kesalahan data, dan apa yang kamu lakukan?',revisi:'Saya minta lebih singkat dan ditambah satu pertanyaan tentang ketelitian',dicek:'Saya cek jenis pertanyaan, jadwal interview, dan istilah posisi yang dipakai'}},
- sass:{name:'SASS (admin dan support)',
+ sass:{name:'SASS',
   who:/(customer|sales|tim|supplier|gudang|admin|vendor|pelanggan|atasan|kurir|ekspedisi|\b(pak|bu|ibu|bapak)\s+\w+)/i,
   sit:/(order|pesanan|invoice|faktur|stok|pengiriman|penawaran|laporan|rekap|data|jadwal|revisi|komplain|keterlambatan|retur|pembayaran|dokumen|follow[- ]?up|minggu ini|bulan ini)/i,
   nouns:/(invoice|rekap|checklist|template|laporan|tabel|status)/i,
